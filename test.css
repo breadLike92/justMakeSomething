@@ -1,6 +1,13 @@
-.justBox{
+.redBox{
     display: none;
     background: red;
+    width:100px;
+    height:100px;
+}
+
+.blueBox{
+    display: none;
+    background: blue;
     width:100px;
     height:100px;
 }
