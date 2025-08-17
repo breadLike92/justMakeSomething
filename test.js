@@ -1,27 +1,27 @@
-var state= false
-var on
-var btn
+var buttonContainer
+var redButton
 var blueButton
+var redBox
+var blueBox
 
-buttonContainer = document.querySelector('.buttonContainer');
-blueButton = document.querySelector('.blueBoxButton');
-redBox = document.querySelector('.redBox');
-blueBox = document.querySelector('.blueBox');
+redButton       = document.querySelector('.redBoxButton');
+blueButton      = document.querySelector('.blueBoxButton');
+redBox          = document.querySelector('.redBox');
+blueBox         = document.querySelector('.blueBox');
 
-buttonContainer.addEventListener('click',function(e) {
-    btn = e.target.closest('button');
-    if (!btn) return;
-    on = !state;
-    redBox.style.display = on ? 'block' : 'none';
-    btn.textContent = on ? '빨간 박스 켜짐' : '빨간 박스 꺼짐'; // 버튼 라벨만 변경
-    state = on;
-})
+toggleBox(redButton ,redBox ,'빨간 버튼 켜짐','빨간 버튼 꺼짐');
+toggleBox(blueButton,blueBox,'파란 버튼 켜짐','파란 버튼 꺼짐');
 
-blueButton.addEventListener('click',function(e) {
-    btn = e.target;
-    if (!btn) return;
-    on = !state;
-    blueBox.style.display = on ? 'block' : 'none';
-    btn.textContent = on ? '파란 박스 켜짐' : '파란 박스 꺼짐'; // 버튼 라벨만 변경
-    state = on;
-})
+function toggleBox (button,box,onText,offText) {
+    var state = false;
+    renderBox(button,box,state,onText,offText);
+    button.addEventListener('click', function () {
+        state = !state;
+        renderBox(button,box,state,onText,offText);
+    });
+}
+
+function renderBox(button,box,state,onText,offText) {
+    box.style.display  = state ? 'block' : 'none';
+    button.textContent = state ? onText : offText;
+}
